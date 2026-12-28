@@ -1,7 +1,7 @@
 /* Shows this site inside Squarespace pages, live.
    Each Squarespace page has one Code Block with:
      <div id="drx-live" data-page="about.html"></div>
-     <script src="https://drp-3n69xh.danreynoldsphotography.com/assets/js/squarespace.js"></script>
+     <script src="https://danreynoldsphotography.codebunny.net/assets/js/squarespace.js"></script>
    This script fetches the latest published version of that page (as saved by the site editor) and
    shows it, with the site's styles, scripts, animations and page transitions. Publishing in the
    editor updates Squarespace automatically: nothing to re-paste. */
@@ -111,7 +111,7 @@
   var V = "v=" + Math.floor(Date.now() / 60000);
   // The site's own styles and scripts: versioned by content (tools/version_assets.py fills this in), so
   // browsers keep them between visits and only download a file again after it changes.
-  var HASH = {"assets/css/styles.css":"725735bc","assets/js/main.js":"263f2cec","assets/js/motion.js":"145fd986","assets/vendor/gsap.min.js":"2d26f4c0","assets/vendor/ScrollTrigger.min.js":"489bcf6d","assets/vendor/lenis.min.js":"3ae98b55","assets/css/squarespace.css":"191f4619"};
+  var HASH = {"assets/css/styles.css":"725735bc","assets/js/main.js":"263f2cec","assets/js/motion.js":"145fd986","assets/vendor/gsap.min.js":"2d26f4c0","assets/vendor/ScrollTrigger.min.js":"489bcf6d","assets/vendor/lenis.min.js":"3ae98b55","assets/css/squarespace.css":"df7db0d2"};
   function ver(p) { return HASH[p] ? "v=" + HASH[p] : V; }
   var d = document.documentElement;
   // The intro screen is for the first page of a visit only. (The pasted codes start it on every page load, so after
@@ -369,6 +369,19 @@
     root.innerHTML = "";   // (replaces the plain copy of the page that came with the pasted code)
     root.appendChild(frag);
     d.classList.remove("drx-booting");
+    // The site credit, when Squarespace serves it in the page itself (site-wide Footer Code Injection, element
+    // #drx-credit): that same link takes the footer credit's place, so the link is in the page's HTML for every
+    // crawler and visitors still see one credit, in the footer.
+    try {
+      var srvCredit = document.getElementById("drx-credit"), srvLink = srvCredit && srvCredit.querySelector("a[href]");
+      root.querySelectorAll(".site-credit").forEach(function (mine, i) {
+        if (!srvLink || i) return;
+        srvLink.className = mine.className; srvLink.removeAttribute("style");
+        srvLink.setAttribute("target", "_blank"); srvLink.setAttribute("rel", "noopener");
+        mine.parentNode.replaceChild(srvLink, mine);
+      });
+      if (srvCredit && srvLink && srvLink.parentNode !== srvCredit) srvCredit.remove();
+    } catch (e) {}
 
     if (BLOG) {
       // The cover fades in over its soft preview once it has loaded; the preview then goes (so a transparent image
