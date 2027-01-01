@@ -1,0 +1,14 @@
+<!-- Dan Reynolds Photography · ChatGPT Ads "inquiry" event. Paste ALL of this into the Thank-you page: page ⚙ Settings → Advanced → Page Header Code Injection. It counts one inquiry each time someone lands here right after sending the contact form. -->
+<script>
+/* ChatGPT Ads: count an inquiry when someone arrives here right after sending the contact form
+   (not when the page is opened directly or reloaded). */
+(function () {
+  try {
+    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    var fromSite = document.referrer && document.referrer.indexOf(location.hostname) > -1 && document.referrer.indexOf("/thank-you") === -1;
+    if (fromSite && !(nav && nav.type === "reload") && window.oaiq) {
+      oaiq("measure", "custom", { type: "custom" }, { custom_event_name: "inquiry" });
+    }
+  } catch (e) {}
+})();
+</script>
