@@ -111,7 +111,7 @@
   var V = "v=" + Math.floor(Date.now() / 60000);
   // The site's own styles and scripts: versioned by content (tools/version_assets.py fills this in), so
   // browsers keep them between visits and only download a file again after it changes.
-  var HASH = {"assets/css/styles.css":"1af08e15","assets/js/main.js":"263f2cec","assets/js/motion.js":"f06a0d43","assets/vendor/gsap.min.js":"2d26f4c0","assets/vendor/ScrollTrigger.min.js":"489bcf6d","assets/vendor/lenis.min.js":"3ae98b55","assets/css/squarespace.css":"7d15a93e"};
+  var HASH = {"assets/css/styles.css":"1af08e15","assets/js/main.js":"263f2cec","assets/js/motion.js":"f06a0d43","assets/vendor/gsap.min.js":"2d26f4c0","assets/vendor/ScrollTrigger.min.js":"489bcf6d","assets/vendor/lenis.min.js":"3ae98b55","assets/css/squarespace.css":"3328e7f6"};
   function ver(p) { return HASH[p] ? "v=" + HASH[p] : V; }
   var d = document.documentElement;
   // The intro screen is for the first page of a visit only. (The pasted codes start it on every page load, so after
@@ -286,6 +286,21 @@
       var story = el.querySelector(".post-story");
       if (story) {
         story.querySelectorAll(":scope > h2, :scope > p, :scope > ul, .story-intro > p, .story-quote, .story-cta").forEach(function (x) { x.classList.add("reveal"); });
+        // A gallery goes in rows of 3 (a last row of 1 becomes two rows of 2), each photo as wide as its shape asks,
+        // so every row ends flush on both sides.
+        story.querySelectorAll(".story-gallery").forEach(function (g) {
+          var figs = [].slice.call(g.querySelectorAll(":scope > figure")), n = figs.length, sizes = [];
+          for (var left = n; left > 0;) { var k = left === 4 || left === 2 ? 2 : Math.min(3, left); sizes.push(k); left -= k; }
+          sizes.forEach(function (k) {
+            var row = document.createElement("div"); row.className = "story-row";
+            figs.splice(0, k).forEach(function (f) {
+              var im = f.querySelector("img"), w = im && +im.getAttribute("width"), h = im && +im.getAttribute("height");
+              if (w && h) f.style.setProperty("--ratio", (w / h).toFixed(4));
+              row.appendChild(f);
+            });
+            g.appendChild(row);
+          });
+        });
         story.querySelectorAll("figure").forEach(function (f) { f.classList.add("reveal-img"); });
         // (The vendor list shows each role as a small label above the name, so "Venue:" loses its colon.)
         story.querySelectorAll(".story-vendors b").forEach(function (r) { r.textContent = r.textContent.replace(/\s*:\s*$/, ""); });
