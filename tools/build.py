@@ -87,6 +87,7 @@ NAV = [
     ("galleries.html", "Galleries"),
     ("films.html", "Films"),
     ("investment.html", "Investment"),
+    ("blog.html", "Blog"),
     ("contact.html", "Contact"),
 ]
 
