@@ -215,11 +215,17 @@ html.drx-blog.is-leaving .curtain__mark { transition-delay: 0.62s; }
 .drx .post-body--sq .post-story .story-gallery { columns: 3; column-gap: clamp(8px, 1vw, 12px); margin-top: clamp(40px, 5vw, 72px) !important; }
 .drx .post-body--sq .post-story .story-gallery .story-photo { break-inside: avoid; margin: 0 0 clamp(8px, 1vw, 12px) !important; }
 @media (max-width: 699px) { .drx .post-body--sq .post-story .story-gallery { columns: 2; } }
-.drx .post-body--sq .post-story .story-vendors a { color: var(--fg); text-decoration: underline; text-decoration-color: rgba(165, 185, 147, 0.6); text-underline-offset: 3px; }
-.drx .post-body--sq .post-story .story-vendors a:hover { color: #a5b993; }
-.drx .post-body--sq .post-story .story-vendors { list-style: none !important; padding: 0 !important; text-align: center; }
-.drx .post-body--sq .post-story .story-vendors li + li { margin-top: 0.35em; }
-.drx .post-body--sq .post-story .story-vendors b { color: var(--muted); font-weight: 500; }
+/* The vendor list: credits in rows of 3 (2 on phones), the role in small capitals above each name; a short last row sits centred */
+.drx .post-body--sq .post-story .story-vendors { list-style: none !important; display: flex; flex-wrap: wrap; justify-content: center; max-width: 880px; margin-top: clamp(20px, 2.4vw, 32px) !important; padding: clamp(14px, 2vw, 24px) 0 !important; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); text-align: center; }
+.drx .post-body--sq .post-story .story-vendors li { flex: 0 0 33.333%; box-sizing: border-box; margin: 0 !important; padding: clamp(14px, 1.6vw, 22px) 14px !important; font-family: var(--serif) !important; font-size: clamp(1.12rem, 0.95rem + 0.5vw, 1.35rem) !important; line-height: 1.25 !important; color: var(--fg); }
+.drx .post-body--sq .post-story .story-vendors li::before { display: none !important; content: none !important; }
+.drx .post-body--sq .post-story .story-vendors b { display: block; margin-bottom: 8px; font-family: var(--mono) !important; font-size: 0.66rem !important; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.drx .post-body--sq .post-story .story-vendors a { color: var(--fg) !important; text-decoration: underline !important; text-decoration-thickness: 1px !important; text-decoration-color: rgba(165, 185, 147, 0.45) !important; text-underline-offset: 5px; transition: color 0.25s ease, text-decoration-color 0.25s ease; }
+.drx .post-body--sq .post-story .story-vendors a:hover { color: var(--accent) !important; text-decoration-color: var(--accent) !important; }
+@media (max-width: 699px) {
+  .drx .post-body--sq .post-story .story-vendors li { flex-basis: 50%; padding: 12px 8px !important; }
+}
+
 .drx .post-body--sq .post-story .story-cta { margin-top: clamp(56px, 7vw, 96px) !important; text-align: center; }
 .drx .post-body--sq .post-story .story-cta p { margin-bottom: 22px !important; }
 .drx .post-body--sq .post-story .story-cta .btn { color: var(--fg) !important; text-decoration: none !important; }
