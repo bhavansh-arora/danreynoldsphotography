@@ -211,10 +211,12 @@ html.drx-blog.is-leaving .curtain__mark { transition-delay: 0.62s; }
 .drx .post-body--sq .post-story .story-quote cite { display: block; margin-top: 16px; font-family: var(--mono) !important; font-style: normal; font-size: 0.72rem !important; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 /* Text that follows photos gets the same breathing room as photos that follow text */
 .drx .post-body--sq .post-story .story-grid + p, .drx .post-body--sq .post-story .story-photo + p, .drx .post-body--sq .post-story .story-gallery + * { margin-top: clamp(28px, 3.4vw, 44px) !important; }
-/* A gallery of photos, 3 across (2 on phones), each keeping its own shape */
-.drx .post-body--sq .post-story .story-gallery { columns: 3; column-gap: clamp(8px, 1vw, 12px); margin-top: clamp(40px, 5vw, 72px) !important; }
-.drx .post-body--sq .post-story .story-gallery .story-photo { break-inside: avoid; margin: 0 0 clamp(8px, 1vw, 12px) !important; }
-@media (max-width: 699px) { .drx .post-body--sq .post-story .story-gallery { columns: 2; } }
+/* A gallery of photos in rows of 3, on phones too: the photos of a row share one height and the row fills the width,
+   so nothing is cropped and no column ends short. (squarespace.js puts the photos in rows and gives each its shape.) */
+.drx .post-body--sq .post-story .story-gallery { display: flex; flex-direction: column; gap: clamp(6px, 1vw, 12px); margin-top: clamp(40px, 5vw, 72px) !important; }
+.drx .post-body--sq .post-story .story-gallery .story-row { display: flex; gap: clamp(6px, 1vw, 12px); }
+.drx .post-body--sq .post-story .story-gallery .story-photo { flex: var(--ratio, 1.5) 1 0; min-width: 0; margin: 0 !important; }
+.drx .post-body--sq .post-story .story-gallery .story-photo img { display: block; width: 100%; height: auto; }
 /* The vendor list: credits in rows of 3 (2 on phones), the role in small capitals above each name; a short last row sits centred */
 .drx .post-body--sq .post-story .story-vendors { list-style: none !important; display: flex; flex-wrap: wrap; justify-content: center; max-width: 880px; margin-top: clamp(20px, 2.4vw, 32px) !important; padding: clamp(14px, 2vw, 24px) 0 !important; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); text-align: center; }
 .drx .post-body--sq .post-story .story-vendors li { flex: 0 0 33.333%; box-sizing: border-box; margin: 0 !important; padding: clamp(14px, 1.6vw, 22px) 14px !important; font-family: var(--serif) !important; font-size: clamp(1.12rem, 0.95rem + 0.5vw, 1.35rem) !important; line-height: 1.25 !important; color: var(--fg); }
